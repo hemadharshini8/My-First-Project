@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Test App{% endblock %}</title>
+    <style>
+      :root {
+        --bg: #f6f4ef;
+        --card: #ffffff;
+        --ink: #1f2a37;
+        --muted: #6b7280;
+        --accent: #1f6feb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Georgia", "Times New Roman", serif;
+        color: var(--ink);
+        background: radial-gradient(circle at 20% 10%, #fdecc8 0%, transparent 45%),
+          radial-gradient(circle at 80% 0%, #dfe9ff 0%, transparent 45%),
+          var(--bg);
+        min-height: 100vh;
+      }
+      .page {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 40px 20px 80px;
+      }
+      .nav {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 32px;
+      }
+      .nav a {
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .chip {
+        padding: 6px 12px;
+        background: #eef2ff;
+        border-radius: 999px;
+        font-size: 12px;
+        letter-spacing: 0.02em;
+      }
+      .card {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+        margin-top: 6px;
+      }
+      label {
+        font-weight: 600;
+      }
+      @media (max-width: 600px) {
+        .page {
+          padding: 28px 16px 60px;
+        }
+        .nav {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="nav">
+        <a href="{% url 'home' %}">Test App</a>
+        <div>
+          {% if user.is_authenticated %}
+            <span class="chip">Signed in as {{ user.username }}</span>
+            <a class="btn" href="{% url 'logout' %}">Logout</a>
+          {% else %}
+            <a class="btn" href="{% url 'login' %}">Login</a>
+          {% endif %}
+        </div>
+      </div>
+      {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>

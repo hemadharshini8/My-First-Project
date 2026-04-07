@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>Simple Django Test App</h1>
+    <p class="muted">
+      This is a tiny 2-3 screen project: Home, Login, and Dashboard.
+      Everything is handled inside Django.
+    </p>
+    <a class="btn" href="{% url 'login' %}">Go to Login</a>
+  </div>
+{% endblock %}
