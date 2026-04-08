@@ -87,7 +87,6 @@ httplib2==0.21.0
 hyperlink==21.0.0
 idna==3.3
 incremental==22.10.0
-install==1.3.5
 ipykernel==6.25.1
 ipython==8.15.0
 iso8601==2.1.0
